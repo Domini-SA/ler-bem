@@ -8,4 +8,4 @@ Todas as fotos vêm do Openverse (api.openverse.org), com licença CC0 (domínio
 | lapis-no-livro.jpg | https://www.rawpixel.com/image/6075952/pencil-and-book | rawpixel | CC0 |
 | caderno-canetas.jpg | https://www.rawpixel.com/image/5914407/image-paper-book-public-domain | rawpixel | CC0 |
 | leitura-cafe.jpg | https://www.rawpixel.com/image/3336867/free-photo-image-breakfast-book-cc0 | rawpixel | CC0 |
-| caneta-escrevendo.jpg | https://www.rawpixel.com/image/3284166/free-photo-image-fountain-pen-writer-writing | rawpixel | CC0 |
+| caneta-escrevendo.jpg | https://www.rawpixel.com/image/3305216/free-photo-image-pen-cc0-creative-commons | rawpixel | CC0 |

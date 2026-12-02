@@ -60,9 +60,9 @@ export function FinalCta() {
         <Reveal i={3}>
           <img
             src={canetaImg}
-            alt="Ponta de uma caneta-tinteiro escrevendo à mão em um caderno pautado"
+            alt="Caneta-tinteiro destampada sobre uma folha com algumas linhas escritas à mão"
             width={1024}
-            height={769}
+            height={683}
             loading="lazy"
             decoding="async"
             className="aspect-[4/3] w-full object-cover"
