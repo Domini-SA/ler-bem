@@ -1,5 +1,9 @@
 import { motion } from 'motion/react';
 
+import cadernoImg from '@/assets/photos/caderno-canetas.jpg';
+import cafeImg from '@/assets/photos/leitura-cafe.jpg';
+import lapisImg from '@/assets/photos/lapis-no-livro.jpg';
+import leituraImg from '@/assets/photos/leitura-maos.jpg';
 import { audience, author, method, pack, problem, sample, weeks } from '@/shared/content';
 import { ContentRow, Reveal, SamplePage, Section, Underline } from '@/shared/design-system';
 import { duration, revealVariants } from '@/shared/motion/tokens';
@@ -16,13 +20,36 @@ export function Problem() {
       ))}
       intro={problem.body}
       note={problem.note}
-    />
+    >
+      <Reveal i={3} className="mt-10 max-w-[42.5rem]">
+        <img
+          src={leituraImg}
+          alt="Mãos segurando um livro aberto ao ar livre, no fim da tarde"
+          width={1024}
+          height={683}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[3/2] w-full object-cover"
+        />
+      </Reveal>
+    </Section>
   );
 }
 
 export function Method() {
   return (
     <Section id="metodo" eyebrow={method.eyebrow} title={method.title}>
+      <Reveal i={2} className="mt-8">
+        <img
+          src={lapisImg}
+          alt="Lápis apoiado no meio de um livro aberto, em preto e branco"
+          width={1024}
+          height={769}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[4/3] w-full object-cover object-[center_60%] md:aspect-[21/9]"
+        />
+      </Reveal>
       <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         {weeks.map((w, i) => (
           <motion.li
@@ -50,20 +77,33 @@ export function Method() {
 export function Pack() {
   return (
     <Section id="pacote" eyebrow={pack.eyebrow} title={pack.title}>
-      <ul className="mt-8 max-w-[46rem] border-b border-rule">
-        {pack.items.map((it, i) => (
-          <motion.li
-            key={it.title}
-            variants={revealVariants}
-            custom={i * 0.6}
-            initial="hidden"
-            whileInView="shown"
-            viewport={{ once: true, amount: 0.6 }}
-          >
-            <ContentRow title={it.title} sub={it.sub} format={it.format} />
-          </motion.li>
-        ))}
-      </ul>
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,46rem)_minmax(0,1fr)] lg:gap-12">
+        <ul className="border-b border-rule">
+          {pack.items.map((it, i) => (
+            <motion.li
+              key={it.title}
+              variants={revealVariants}
+              custom={i * 0.6}
+              initial="hidden"
+              whileInView="shown"
+              viewport={{ once: true, amount: 0.6 }}
+            >
+              <ContentRow title={it.title} sub={it.sub} format={it.format} />
+            </motion.li>
+          ))}
+        </ul>
+        <Reveal i={2} className="lg:pt-4">
+          <img
+            src={cadernoImg}
+            alt="Caderno pautado aberto com três canetas sobre a página"
+            width={1024}
+            height={683}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[3/2] w-full object-cover"
+          />
+        </Reveal>
+      </div>
       <p className="mt-5 text-body-s text-graphite-text">{pack.note}</p>
     </Section>
   );
@@ -111,6 +151,17 @@ export function Audience() {
         {col(audience.yes.title, audience.yes.items, true, 2)}
         {col(audience.no.title, audience.no.items, false, 3)}
       </div>
+      <Reveal i={4} className="mt-10 max-w-[48rem]">
+        <img
+          src={cafeImg}
+          alt="Vista de cima: mãos folheando uma revista ao lado de uma xícara de chá e uma tigela de granola"
+          width={1024}
+          height={683}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
+        />
+      </Reveal>
     </Section>
   );
 }

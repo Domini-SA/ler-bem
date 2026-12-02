@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import canetaImg from '@/assets/photos/caneta-escrevendo.jpg';
 import { cta, faq, finalCta, pricing } from '@/shared/content';
 import { ButtonLink, cn, container, FaqItem, PriceTag, Reveal, Section } from '@/shared/design-system';
 
@@ -37,17 +38,35 @@ export function Faq() {
 export function FinalCta() {
   return (
     <section id="final" aria-labelledby="final-title" className="bg-ink text-on-ink">
-      <div className={cn(container, 'py-16 md:py-24')}>
-        <Reveal as="h2" id="final-title" className="display text-display-l">
-          {finalCta.title}
-        </Reveal>
-        <Reveal as="p" i={1} className="mt-3 text-body-l">
-          {finalCta.body}
-        </Reveal>
-        <Reveal i={2} className="mt-7">
-          <ButtonLink href="/checkout" variant="inverse">
-            {cta}
-          </ButtonLink>
+      <div
+        className={cn(
+          container,
+          'grid gap-10 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-center md:py-24',
+        )}
+      >
+        <div>
+          <Reveal as="h2" id="final-title" className="display text-display-l">
+            {finalCta.title}
+          </Reveal>
+          <Reveal as="p" i={1} className="mt-3 text-body-l">
+            {finalCta.body}
+          </Reveal>
+          <Reveal i={2} className="mt-7">
+            <ButtonLink href="/checkout" variant="inverse">
+              {cta}
+            </ButtonLink>
+          </Reveal>
+        </div>
+        <Reveal i={3}>
+          <img
+            src={canetaImg}
+            alt="Ponta de uma caneta-tinteiro escrevendo à mão em um caderno pautado"
+            width={1024}
+            height={769}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[4/3] w-full object-cover"
+          />
         </Reveal>
       </div>
     </section>
